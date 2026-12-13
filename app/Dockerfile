@@ -15,6 +15,10 @@ ARG GID=1010
 RUN groupadd --gid ${GID} appuser && \
     useradd  --uid ${UID} --gid ${GID} --shell /usr/sbin/nologin appuser
 
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends iproute2 iputils-ping && \
+    rm -rf /var/lib/apt/lists/*
+
 ENV PATH="/opt/venv/bin:$PATH" \
     FLASK_APP=app.py \
     FLASK_RUN_HOST=0.0.0.0 \

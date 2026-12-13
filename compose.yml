@@ -13,6 +13,9 @@ services:
       retries: 3
       start_period: 10s
     restart: unless-stopped
+    sysctls:
+      # Allows the appuser group (GID 1010) to send ICMP echo requests without NET_RAW
+      net.ipv4.ping_group_range: "1010 1010"
     networks:
       - net
 
